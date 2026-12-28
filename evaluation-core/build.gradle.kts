@@ -46,8 +46,11 @@ kotlin {
 }
 
 mavenPublishing {
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
-    signAllPublications()
+    // The private publisher stages unsigned files and signs on a separate runner.
+    if (!providers.gradleProperty("sdkPublisher").isPresent) {
+        publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = true)
+        signAllPublications()
+    }
     coordinates("com.amplitude", "evaluation-core", version.toString())
     pom {
         name.set("Amplitude Experiment Evaluation")
